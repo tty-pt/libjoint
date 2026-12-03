@@ -1,2 +1,2 @@
 PROJECT_NAME           = "joint"
-@INCLUDE = ../mk/Doxyfile
+@INCLUDE = ../libstele/mk/Doxyfile

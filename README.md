@@ -4,10 +4,10 @@
 
 # libjoint
 
-[![npm](https://img.shields.io/badge/npm-@ttypt/joint-CB3837?logo=npm)](npm/README.md)
+[![npm](https://img.shields.io/badge/npm-@tty--pt/joint-CB3837?logo=npm)](npm/README.md)
 [![C99](https://img.shields.io/badge/C-C99-555?logo=c)](#)
 [![BSD-2-Clause](https://img.shields.io/badge/License-BSD--2--Clause-blue)](#)
-[![interval-tree](https://img.shields.io/badge/interval--tree-16A34A)](#)
+[![interval-tree](https://img.shields.io/badge/structure-interval--tree-16A34A)](#)
 [![Recall Kernel Time Axis](https://img.shields.io/badge/axis-time-blueviolet)](#)
 
 > Interval-tree temporal presence engine for querying who was where, when, and with whom across historical time windows in pure C. Canonical header is `<ttypt/joint.h>`.
@@ -112,9 +112,10 @@ corm -X "joint" --joint="range:1730000000..1730003600" audit.db@joint:a:s
 ## 5. Installation & Build
 
 ### Prebuilt Packages
-Prebuilt packages are distributed on tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD. Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libjoint** as the package name.
+Prebuilt packages are distributed on tty.pt for Linux (APT / Alpine / Arch / Fedora-RHEL), macOS (Homebrew), Windows (winget / MSYS2), and OpenBSD, and mobile static sysroots for Android (`https://tty.pt/android/` — `arm64-v8a`, `armeabi-v7a`, `x86_64`) and iOS (`https://tty.pt/ios/` — `libjoint.xcframework`). Follow the [installation instructions](https://github.com/tty-pt/ci/blob/main/docs/install.md) and use **libjoint** as the package name.
 
 ### Build from Source
+Builds use shared `libstele` rules (`include ttypt/include.mk`):
 ```sh
 make                  # builds lib/libjoint.so
 make test             # run comprehensive test suite
@@ -124,12 +125,12 @@ sudo make install     # install headers and library to system
 
 ---
 
-## 6. JavaScript & WebAssembly Bindings (@ttypt/joint)
+## 6. JavaScript & WebAssembly Bindings (@tty-pt/joint)
 
 Official Node.js and Browser WebAssembly bindings are colocated in [`npm/`](npm/README.md):
 - **Universal Engine**: Native Node-API (`.node`) for backend scheduling and pre-compiled WebAssembly (`dist/joint.wasm`) for client-side calendar UIs.
 - **Reactive Timeline Controller**: Provides 60/120 FPS conflict tracking on mouse drag/sliders with zero external framework dependencies.
-- **C Development Headers**: Install via `npm install @ttypt/joint` and consume headers from `node_modules/@ttypt/joint/include`.
+- **C Development Headers**: Install via `npm install @tty-pt/joint` (from npm or `https://tty.pt/npm/`) and consume headers from `node_modules/@tty-pt/joint/include`.
 
 👉 *For complete TypeScript usage, reactive timeline controllers, and API reference, see [npm/README.md](npm/README.md).*
 
